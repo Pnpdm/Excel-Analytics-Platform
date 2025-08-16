@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base sizing */
+html, body, #root { height: 100%; }
+
+/* Film grain */
+.noise {
+  pointer-events: none;
+  position: absolute; inset: 0;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+}
+
+/* Subtle grid */
+.grid-overlay {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 60%, transparent 100%);
+  opacity: .2; pointer-events: none;
+}
+
+/* Blur blobs */
+.blur-blob { filter: blur(60px); opacity: .55; }
+
+/* Glass card */
+.glass {
+  background: rgba(10, 12, 28, .5);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.06);
+  box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+/* Inputs */
+.input {
+  @apply w-full px-4 py-3 rounded-xl bg-[#0c1226]/60 text-white placeholder-gray-400 outline-none border border-white/10 focus:border-purple-400 focus:ring-2 focus:ring-purple-500/30 transition;
+}
+
+/* Primary CTA button */
+.neon-btn {
+  @apply w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-500 shadow-glow hover:opacity-95 active:scale-[.99] transition;
+  text-shadow: 0 0 10px rgba(255,255,255,.35);
+}
+
+/* Tabs */
+.tab { @apply px-3 py-1.5 rounded-lg text-sm; }
+.tab-active { @apply text-white bg-white/10 border border-white/10; }
+.tab-inactive { @apply text-gray-400 hover:text-white hover:bg-white/5; }
+
+/* Badge */
+.badge { @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-fuchsia-600/20 text-fuchsia-200 border border-fuchsia-400/30; }
+
+/* Decorative glow at bottom */
+.wave {
+  position: absolute; left: 0; right: 0; bottom: -40px;
+  height: 240px;
+  background: radial-gradient(1200px 160px at 50% -20%, rgba(99,102,241,.35), transparent 60%);
+}
